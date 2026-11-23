@@ -1,0 +1,7 @@
+# Cloudflare Configuration for StudySync AI
+# Deploy the frontend SPA to Cloudflare Pages:
+# npx wrangler pages deploy frontend/dist --project-name=studysync-ai
+
+name = "studysync-ai"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "frontend/dist"

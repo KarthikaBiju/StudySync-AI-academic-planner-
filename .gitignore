@@ -1,0 +1,22 @@
+# secrets
+.env
+*.pem
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# node
+node_modules/
+frontend/dist/
+# data / generated
+*.sqlite3
+*.db
+instance/
+*.log
+tools/
+PUBLIC_URL.txt
+experiments/results/*.csv
+experiments/results/*.png
+.DS_Store

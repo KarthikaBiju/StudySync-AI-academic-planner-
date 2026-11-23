@@ -1,0 +1,16 @@
+Flask>=3.0
+Flask-Cors
+Flask-SQLAlchemy
+SQLAlchemy>=2.0
+PyMySQL
+cryptography
+Flask-JWT-Extended
+python-dotenv
+APScheduler
+ortools
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+pytest
