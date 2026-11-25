@@ -127,30 +127,72 @@
     </div>
   </aside>
 
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden md:hidden">
+    <div class="w-72 max-w-[85vw] h-full bg-navy-900 border-r border-slate-800 flex flex-col justify-between p-5 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-violet to-brand-cyan flex items-center justify-center text-white shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <span class="font-bold text-sm bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">StudySync AI</span>
+              <span class="block text-[9px] uppercase font-semibold text-slate-500">Navigation</span>
+            </div>
+          </div>
+          <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">✕</button>
+        </div>
+        <nav class="space-y-1">
+          <button onclick="selectMobileTab('dashboard')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"><span>📊 Dashboard</span></button>
+          <button onclick="selectMobileTab('calendar')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"><span>📅 Schedule Calendar</span></button>
+          <button onclick="selectMobileTab('optimizer')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"><span>⚡ CP-SAT Optimizer</span></button>
+          <button onclick="selectMobileTab('subjects')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"><span>📚 Subjects & Chapters</span></button>
+          <button onclick="selectMobileTab('assignments')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"><span>📝 Tasks & Deadlines</span></button>
+          <button onclick="selectMobileTab('exams')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"><span>🎓 Exam Countdown</span></button>
+          <button onclick="selectMobileTab('revisions')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"><span>🧠 SM-2 Spaced Recall</span></button>
+          <button onclick="selectMobileTab('analytics')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"><span>📈 Study Telemetry</span></button>
+          <button onclick="selectMobileTab('assistant')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"><span>🤖 AI Study Assistant</span></button>
+        </nav>
+      </div>
+      <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+        <div>
+          <span class="font-semibold text-white block">Alex Mercer</span>
+          <span class="text-[10px] text-slate-500">student@university.edu</span>
+        </div>
+        <button onclick="logout()" class="text-xs text-rose-400 font-semibold hover:underline">Sign out</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Main View Area -->
   <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
     <!-- Top Bar -->
-    <header class="h-16 bg-navy-900 border-b border-slate-800 px-6 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-3">
-        <h1 id="view-title" class="text-lg font-bold text-white">Student Dashboard</h1>
+    <header class="h-16 bg-navy-900 border-b border-slate-800 px-4 md:px-6 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <!-- Mobile Menu Hamburger Button -->
+        <button onclick="toggleMobileMenu()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 md:hidden transition flex items-center justify-center" aria-label="Open navigation menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 id="view-title" class="text-sm md:text-lg font-bold text-white truncate">Student Dashboard</h1>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 md:gap-3">
         <!-- Missed sessions recovery button -->
-        <button id="missed-recovery-pill" onclick="openRescheduleModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition-all">
-          <span>⚠️ Missed Sessions • Reschedule</span>
+        <button id="missed-recovery-pill" onclick="openRescheduleModal()" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition-all">
+          <span>⚠️ Reschedule</span>
         </button>
         <!-- Re-seed demo data button -->
-        <button onclick="seedAcademicData(true)" title="Load sample subjects, topics, exams, and tasks" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all flex items-center gap-1.5">
+        <button onclick="seedAcademicData(true)" title="Load sample subjects, topics, exams, and tasks" class="hidden sm:flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all items-center gap-1.5">
           <span>🌱 Seed Demo Data</span>
         </button>
-        <button onclick="generateScheduleNow()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-md transition-all flex items-center gap-1.5">
+        <button onclick="generateScheduleNow()" class="px-3 md:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-md transition-all flex items-center gap-1.5 shrink-0">
           <span>⚡ Optimize Schedule</span>
         </button>
       </div>
     </header>
 
     <!-- Scrollable Workspace Views -->
-    <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
+    <main class="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 pb-24 md:pb-8">
 
       <!-- View: Dashboard -->
       <section id="tab-dashboard" class="tab-content space-y-6">
@@ -1174,6 +1216,17 @@
       setTimeout(() => location.reload(), 500);
     }
 
+    // --- Mobile Navigation ---
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function selectMobileTab(tabId) {
+      toggleMobileMenu();
+      switchTab(tabId);
+    }
+
     // --- Startup ---
     window.addEventListener('DOMContentLoaded', async () => {
       await autoLogin();
@@ -1181,5 +1234,30 @@
       await loadSubjects();
     });
   </script>
+
+  <!-- Fixed Bottom Navigation Bar for Mobile Phones -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-navy-900/95 backdrop-blur-lg border-t border-slate-800 flex items-center justify-around z-40 px-1 select-none">
+    <button onclick="switchTab('dashboard')" class="flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-violet-400 focus:text-violet-400 py-1 flex-1">
+      <span class="text-base">📊</span>
+      <span class="font-medium">Dashboard</span>
+    </button>
+    <button onclick="switchTab('calendar')" class="flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-violet-400 focus:text-violet-400 py-1 flex-1">
+      <span class="text-base">📅</span>
+      <span class="font-medium">Calendar</span>
+    </button>
+    <button onclick="switchTab('optimizer')" class="flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-violet-400 focus:text-violet-400 py-1 flex-1">
+      <span class="text-base">⚡</span>
+      <span class="font-medium">Optimizer</span>
+    </button>
+    <button onclick="switchTab('assignments')" class="flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-violet-400 focus:text-violet-400 py-1 flex-1">
+      <span class="text-base">📝</span>
+      <span class="font-medium">Tasks</span>
+    </button>
+    <button onclick="toggleMobileMenu()" class="flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-violet-400 focus:text-violet-400 py-1 flex-1">
+      <span class="text-base">☰</span>
+      <span class="font-medium">Menu</span>
+    </button>
+  </nav>
+
 </body>
 </html>
