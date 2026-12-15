@@ -19,6 +19,7 @@ import RevisionPlannerPage from './pages/RevisionPlannerPage';
 import NotificationCentrePage from './pages/NotificationCentrePage';
 import StudyAnalyticsPage from './pages/StudyAnalyticsPage';
 import AIAssistantPage from './pages/AIAssistantPage';
+import AcademicProfilePage from './pages/AcademicProfilePage';
 import SettingsPage from './pages/SettingsPage';
 
 function ProtectedLayout() {
