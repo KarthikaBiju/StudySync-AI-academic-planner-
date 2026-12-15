@@ -326,6 +326,16 @@ class TimetableOptimizer:
                                 "color": task.color,
                             })
 
+            if scheduled_count == 0:
+                reasons = self._diagnose_infeasibility(tasks, slots)
+                return ScheduleOutput(
+                    status="INFEASIBLE",
+                    objective_value=0.0,
+                    sessions=[],
+                    infeasibility_reasons=reasons,
+                    feasibility_rate=0.0,
+                )
+
             feasibility_rate = scheduled_count / num_tasks if num_tasks > 0 else 1.0
             daily_vals = list(daily_counts.values())
             std_dev = (sum((v - (sum(daily_vals) / len(daily_vals))) ** 2 for v in daily_vals) / len(daily_vals)) ** 0.5
