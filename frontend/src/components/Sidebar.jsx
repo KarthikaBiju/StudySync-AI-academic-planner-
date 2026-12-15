@@ -14,6 +14,7 @@ import {
   User,
   Settings,
   LogOut,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -32,25 +33,34 @@ const NAV_ITEMS = [
   { name: 'Settings', path: '/settings', icon: Settings },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ mobileOpen = false, onCloseMobile = () => {} }) {
   const { logout, profile } = useAuth();
 
-  return (
-    <aside className="w-64 bg-white dark:bg-navy-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between shrink-0 select-none">
+  const content = (
+    <aside className="w-64 h-full bg-white dark:bg-navy-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between shrink-0 select-none">
       <div>
         {/* Brand Logo */}
-        <div className="h-16 flex items-center px-6 gap-3 border-b border-slate-200 dark:border-slate-800">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-violet to-brand-cyan flex items-center justify-center text-white shadow-md shadow-violet-500/20">
-            <Sparkles className="w-5 h-5 text-white" />
+        <div className="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-violet to-brand-cyan flex items-center justify-center text-white shadow-md shadow-violet-500/20">
+              <Sparkles className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <span className="font-bold text-lg bg-gradient-to-r from-violet-600 to-cyan-500 bg-clip-text text-transparent">
+                StudySync AI
+              </span>
+              <span className="block text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
+                Optimization Platform
+              </span>
+            </div>
           </div>
-          <div>
-            <span className="font-bold text-lg bg-gradient-to-r from-violet-600 to-cyan-500 bg-clip-text text-transparent">
-              StudySync AI
-            </span>
-            <span className="block text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
-              Optimization Platform
-            </span>
-          </div>
+          <button
+            onClick={onCloseMobile}
+            className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+            aria-label="Close navigation menu"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
         {/* Navigation Links */}
@@ -61,6 +71,7 @@ export default function Sidebar() {
               <NavLink
                 key={item.path}
                 to={item.path}
+                onClick={onCloseMobile}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
@@ -101,5 +112,17 @@ export default function Sidebar() {
         </button>
       </div>
     </aside>
+  );
+
+  return (
+    <>
+      <div className="hidden md:flex h-full shrink-0">{content}</div>
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 flex md:hidden">
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onCloseMobile} />
+          <div className="relative z-10 h-full">{content}</div>
+        </div>
+      )}
+    </>
   );
 }

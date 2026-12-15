@@ -1,6 +1,2 @@
-# Cloudflare Pages Redirects & API Proxy
-# Direct any API call to the backend server (replace with your backend domain if hosted remotely)
-/api/*  http://localhost:5000/api/:splat  200
-
-# Single Page Application SPA fallback: route all other URLs to index.html
-/*      /index.html                        200
+# Single Page Application fallback for Cloudflare Pages
+/*  /index.html  200
